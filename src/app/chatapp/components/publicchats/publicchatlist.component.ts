@@ -24,9 +24,10 @@ export class PublicChatListComponent{
         result.subscribe((objs) => {
             this.chats?.update(chats => {
                 chats = objs.map((object) => ({
-                    ...object,
-                    members: [],
-                    messages: [],
+                  ...object,
+                  members: [],
+                  messages: [],
+                  imgSrc: object.imageFilename,
                 }));
                 return chats;
             });

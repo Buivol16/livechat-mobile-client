@@ -1,0 +1,22 @@
+<ion-content [forceOverscroll]="false">
+  <div class="flex flex-col justify-between h-screen py-menu-y-padding">
+    <div class="flex flex-col gap-[3.3333333333333333333333333333333vw]">
+      <div class="flex flex-row justify-between px-menu-x-padding">
+        <ion-back-button defaultHref="/main" text="" icon="img/Chevronleft.svg" />
+        <span class="text-mlg text-accent font-semibold content-center">Crop photo</span>
+        <ion-button class="reset" (click)="resetParams()">Reset</ion-button>
+      </div>
+      <div class="px-menu-x-padding text-noaccent">
+        <span>Move and scale the photo</span>
+      </div>
+      <div>
+        <app-photoframe [photoUrl]="imgPhotoUrl()"></app-photoframe>
+      </div>
+    </div>
+
+    <div class="flex flex-row gap-[3.3333333333333333333333333333333vw] w-full justify-center">
+      <ion-button class="cancel">Cancel</ion-button>
+      <ion-button class="save-changes">Save photo</ion-button>
+    </div>
+  </div>
+</ion-content>

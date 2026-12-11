@@ -4,7 +4,7 @@
   <div class="h-full w-full flex flex-col pt-chatwindow-top-padding pb-chatwindow-bottom-padding px-chatwindow-x-padding gap10 overflow-hidden">
     <div class="border-b border-app-border dark:border-[#111f35] flex flex-row header-padding gap10">
       <ion-back-button defaultHref="/main" text="" icon="img/Chevronleft.svg" />
-      <img [src]="'img\\dkhmara.png'" alt="Chat image" class="chat-image rounded-full"
+      <img [src]="chatAvatarUrlBlob()" alt="Chat image" class="chat-image rounded-full"
         (click)="chatProfileOpened.set(true)">
       <div class="h-full content-center">
         <p class="font-normal! text-[4vw] text-accent cursor-pointer m-0!" (click)="chatProfileOpened.set(true)">

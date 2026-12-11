@@ -16,11 +16,14 @@
       <!-- ========================= PROFILE IMAGE FORM ======================= -->
       <div class="flex flex-row gap-menu">
         <ion-avatar class="w-profile-page-avatar h-profile-page-avatar aspect-square select-none">
-          <img alt="Your profile picture" draggable="false" src="img/avatarka.png" />
+          <img alt="Your profile picture" draggable="false" [src]="this.getAvatarBlobURL()"/>
         </ion-avatar>
         <div class="flex flex-col gap-menu flex-2">
           <div class="flex flex-row gap-menu">
-            <ion-button class="change-photo">Change photo</ion-button>
+            <input hidden #uploadimage type="file" accept=".jpg, .jpeg" (change)="$event.preventDefault(); openFileUploadDialogAndOpenCropEditor($event)">
+            <form (submit)="$event.preventDefault(); uploadimage.click()">
+              <ion-button class="change-photo" type="submit">Change photo</ion-button>
+            </form>
             <ion-button class="delete">Delete</ion-button>
           </div>
           <ion-text class="text-noaccent text-xs">JPG, GIF or PNG. Max size of 800Kb</ion-text>

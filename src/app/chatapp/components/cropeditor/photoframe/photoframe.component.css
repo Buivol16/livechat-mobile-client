@@ -1,0 +1,128 @@
+.photo-frame {
+  --crop-diameter: 63.888889vw;
+  --crop-radius: calc(var(--crop-diameter) / 2);
+
+  position: relative;
+  overflow: hidden;
+  background: #000;
+}
+
+.crop-region {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+
+  background: radial-gradient(
+    circle at center,
+    transparent var(--crop-radius),
+    rgb(0 0 0 / 50%) var(--crop-radius)
+  );
+}
+
+.crop-outline {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 20;
+  width: var(--crop-diameter);
+  aspect-ratio: 1;
+  box-sizing: border-box;
+  border: 2px solid white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.zoom-lines {
+  --max-height: 7.7777777777777777777777777777778vw;
+  --base-height: 4.1666666666666666666666666666667vw;
+  --first-offset: 5.5px;
+
+  --center-height: 6.9444444444444444444444444444444vw;
+  --first-height: var(--base-height);
+  --second-height: var(--base-height);
+  --third-height: var(--base-height);
+
+  position: relative;
+  width: 193px;
+  height: var(--max-height);
+}
+
+#slider.selected .zoom-lines {
+  --center-height: var(--max-height);
+  --first-height: 6.3888888888888888888888888888889vw;
+  --second-height: 5.8333333333333333333333333333333vw;
+  --third-height: 5vw;
+  --first-offset: 6px;
+}
+
+.zoom-lines-window {
+  --base: calc((var(--max-height) - var(--base-height)) / 2);
+  --center: calc((var(--max-height) - var(--center-height)) / 2);
+  --first: calc((var(--max-height) - var(--first-height)) / 2);
+  --second: calc((var(--max-height) - var(--second-height)) / 2);
+  --third: calc((var(--max-height) - var(--third-height)) / 2);
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+
+  clip-path: polygon(
+    0 var(--base),
+    calc(50% - 24px) var(--base),
+    calc(50% - 18px) var(--third),
+    calc(50% - 12px) var(--second),
+    calc(50% - var(--first-offset)) var(--first),
+    50% var(--center),
+    calc(50% + var(--first-offset)) var(--first),
+    calc(50% + 12px) var(--second),
+    calc(50% + 18px) var(--third),
+    calc(50% + 24px) var(--base),
+    100% var(--base),
+    100% calc(100% - var(--base)),
+    calc(50% + 24px) calc(100% - var(--base)),
+    calc(50% + 18px) calc(100% - var(--third)),
+    calc(50% + 12px) calc(100% - var(--second)),
+    calc(50% + var(--first-offset)) calc(100% - var(--first)),
+    50% calc(100% - var(--center)),
+    calc(50% - var(--first-offset)) calc(100% - var(--first)),
+    calc(50% - 12px) calc(100% - var(--second)),
+    calc(50% - 18px) calc(100% - var(--third)),
+    calc(50% - 24px) calc(100% - var(--base)),
+    0 calc(100% - var(--base))
+  );
+
+  mask-image: radial-gradient(56% 55% at center, black 60%, transparent 91%);
+  transition: clip-path 0.1s ease-in-out;
+}
+
+.zoom-lines-window::before {
+  content: "";
+  position: absolute;
+  inset: 0 -60px;
+
+  background: linear-gradient(90deg, white 1px, transparent 1px) left center /
+    6px 100% repeat-x;
+
+  --shift: calc((var(--zoom, 2.5) - 2.5) * 32px);
+  transform: translateX(var(--shift));
+  transition: transform 100ms ease-out;
+}
+
+#slider:not(.selected) .zoom-lines-window::before {
+  transform: translateX(round(nearest, var(--shift), 6px));
+}
+
+.cancel {
+  --background: none;
+  --color: var(--color-noaccent);
+  border-width: 0;
+}
+
+.save-changes {
+  --color: white;
+  --background: #00b9e3;
+  --border-radius: var(--radius-profile-input);
+}

@@ -5,7 +5,7 @@
     <div class="flex flex-row w-full items-center gap-2.5">
       <img alt="Your profile picture" draggable="false" [routerLink]="['/profile']"
         class="min-w-[16.724738675958188153310104529617%] w-[16.724738675958188153310104529617%] aspect-square rounded-full select-none"
-        src="img/avatarka.png" />
+        [src]="this.getAvatar()" />
       <div class="flex flex-row bg-white text-accent rounded-4xl p-2.5 w-[65.156794425087108013937282229965%]">
         <input placeholder="Search" class="outline-0 input-field">
       </div>
