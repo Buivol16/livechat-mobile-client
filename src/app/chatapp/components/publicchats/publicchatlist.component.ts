@@ -1,32 +1,32 @@
 import { Component, inject, signal, WritableSignal } from "@angular/core";
 import { ChatComponent } from "../chat/chat.component";
-import { ChatService } from "../../services/chat/chatservice";
 import { Chat } from "../../models/chat.models";
+import { ChatService } from "../../services/chat/chatservice";
+import { IonItem } from "@ionic/angular";
+import { RouterLink } from "@angular/router";
 
 @Component({
-    standalone: true,
-    selector: "app-private-chats",
-    templateUrl: "./privatechats.component.html",
-    styleUrl: "./privatechats.component.css",
-    imports: [ChatComponent],
+    selector: "app-public-chat-list",
+    templateUrl: "./publicchatlist.component.html",
+    styleUrl: "./publicchatlist.component.css",
+    imports: [ChatComponent, IonItem, RouterLink]
 })
-export class PrivateChatsComponent{
+export class PublicChatListComponent{
     readonly chatService = inject(ChatService);
     readonly chats : WritableSignal<Chat[]> = signal([]);
 
     constructor(){
         this.getAndMapChats();
     }
-    
+
     getAndMapChats(){
-        const result = this.chatService.getPrivateChats();
+        const result = this.chatService.getPublicChats();
         result.subscribe((objs) => {
             this.chats?.update(chats => {
                 chats = objs.map((object) => ({
                     ...object,
                     members: [],
                     messages: [],
-                    isPrivate: true
                 }));
                 return chats;
             });
@@ -42,6 +42,6 @@ export class PrivateChatsComponent{
     }
 
     getLastMessageContent(chat: Chat){
-        return chat.messages.length > 0 ? chat.messages[chat.messages.length-1].encryptedMessage : '';
+        return (chat.messages[chat.messages.length-1] && chat.messages[chat.messages.length-1].encryptedMessage) ?? '';
     }
 }

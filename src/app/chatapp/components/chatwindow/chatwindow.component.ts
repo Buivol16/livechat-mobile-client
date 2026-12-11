@@ -15,20 +15,19 @@ import { MessageComponent } from '../message/message.component';
 import { MessageService } from '../../services/message/messageservice';
 import { ChatScrollService } from '../../services/scroll/chatscrollservice';
 import { MessageReadEvent } from '../../models/messagereadevent.models';
-import { ChatProfile } from '../chatprofile/chatprofile.component';
 import { Member } from '../../models/member.models';
-import { Router, RouterOutlet } from '@angular/router';
+import { Router } from '@angular/router';
+import { IonBackButton, IonContent } from '@ionic/angular';
 
 @Component({
   selector: 'app-chatwindow',
   templateUrl: './chatwindow.component.html',
   styleUrl: './chatwindow.component.css',
-  standalone: true,
   imports: [
     FormsModule,
     MessageComponent /* ChatProfileImageComponent*/,
-    ChatProfile,
-    RouterOutlet
+    IonBackButton,
+    IonContent
 ],
   host: {
     class: 'w-full',
@@ -50,24 +49,24 @@ export class ChatWindowComponent {
 
   @ViewChild('chatContainer')
   private chatContainer?: ElementRef<HTMLDivElement>;
-  
+
   timeoutId: number | undefined;
   readonly checkedMessages = signal<MessageReadEvent[]>([]);
-  
+
   readonly renderedMessages = viewChildren(MessageComponent);
-  
+
   constructor() {
     afterRenderEffect(() => {
       const chat = this.currChat();
       const messagesReceived = this.messageService.getMessagesSignal();
-      
+
       if (!chat || !messagesReceived() || !this.chatContainer) return;
-      
+
       const nativeElement = this.chatContainer?.nativeElement;
       const scrollHeight = nativeElement.scrollHeight;
-      
+
       if (this.renderedMessages().length !== chat.messages.length) return;
-      
+
       console.log('Scroll height: ' + scrollHeight);
       this.chatScrollService.registerChatContainer(this.chatContainer);
       this.chatScrollService.restorePosition(chat.id);
@@ -77,11 +76,11 @@ export class ChatWindowComponent {
   openShareWindow() {
     this.router.navigate(['/main/chat/share']);
   }
-  
+
   removeUser(mem: Member) {
     this.chatService.kickMember(mem);
   }
-  
+
   sendMyMessage(event: SubmitEvent) {
     if (this.message().trim().length < 1) return;
     const chat = this.currChat()!;
