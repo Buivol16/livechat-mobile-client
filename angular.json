@@ -63,7 +63,7 @@
                 "input": "src/theme/variables.css"
               }
             ],
-            "scripts": []
+            "scripts": ["node_modules/hammer-touchemulator/touch-emulator.js"]
           },
           "configurations": {
             "production": {
