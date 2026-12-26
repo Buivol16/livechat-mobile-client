@@ -11,6 +11,7 @@ import { Router } from '@angular/router';
 export class CropEditorPage implements OnInit {
   private readonly router = inject(Router);
   protected readonly imgPhotoUrl = signal<string | null>(null);
+  protected readonly imgBytes = signal<ArrayBuffer | null>(null);
 
   @ViewChild(PhotoFrameComponent)
   private readonly photoFrameComponent!: PhotoFrameComponent;
@@ -24,7 +25,7 @@ export class CropEditorPage implements OnInit {
     ) {
       const param = currentNavigation.extras.state['photo'];
       const bytes = await param.bytes();
-
+      this.imgBytes.set(bytes as ArrayBuffer);
       const blob = new Blob([bytes], { type: 'image/jpeg' });
       const urlCreator = window.URL || window.webkitURL;
       const imageUrl = urlCreator.createObjectURL(blob);
@@ -34,5 +35,9 @@ export class CropEditorPage implements OnInit {
 
   resetParams(){
     this.photoFrameComponent.resetCropParams();
+  }
+
+  saveAvatar(){
+    this.photoFrameComponent.saveAvatarWithScaleAndPosition();
   }
 }

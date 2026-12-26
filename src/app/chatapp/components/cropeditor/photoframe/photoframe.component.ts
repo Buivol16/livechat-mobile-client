@@ -10,6 +10,7 @@ import {
   ViewChild,
 } from '@angular/core';
 import { Gesture, GestureController, GestureDetail } from '@ionic/angular';
+import { AvatarService } from '../../../services/avatar/avatarservice';
 
 @Component({
   selector: 'app-photoframe',
@@ -18,9 +19,11 @@ import { Gesture, GestureController, GestureDetail } from '@ionic/angular';
   imports: [],
 })
 export class PhotoFrameComponent implements AfterViewInit, OnDestroy {
-  protected readonly zoom = signal<number>(100);
-  photoUrl = input.required<string | null>();
+  private readonly avatarService = inject(AvatarService);
 
+  protected readonly zoom = signal<number>(200);
+  photoUrl = input.required<string | null>();
+  photoBytes = input.required<ArrayBuffer>();
   private readonly gestureCtrl = inject(GestureController);
 
   private moveCenterGesture?: Gesture;
@@ -56,7 +59,7 @@ export class PhotoFrameComponent implements AfterViewInit, OnDestroy {
   @ViewChild('slider')
   private readonly slider?: ElementRef<HTMLDivElement>;
 
-  resetCropParams(){
+  resetCropParams() {
     this.positionX.set(0);
     this.positionY.set(0);
     this.zoom.set(100);
@@ -229,5 +232,41 @@ export class PhotoFrameComponent implements AfterViewInit, OnDestroy {
     const touchEvent = details.event as TouchEvent;
     if (touchEvent.changedTouches.length !== 2) return;
     this.zoomStartDistance = 0;
+  }
+
+  saveAvatarWithScaleAndPosition() {
+    const container = this.photoDiv!.nativeElement.getBoundingClientRect();
+    const containerWidth = container.width;
+    const containerHeight = container.height;
+    const containerLeft = container.left;
+    const containerTop = container.top;
+
+    const photoNative = this.photo!.nativeElement;
+    const photo = photoNative.getBoundingClientRect();
+
+    const imgSize =
+      Math.floor(Math.min(photoNative.naturalWidth, photoNative.naturalHeight) / 64) * 64;
+
+    const cropSize = containerWidth * 0.63888889;
+
+    const cropLeft = containerLeft + (containerWidth - cropSize) / 2;
+    const cropTop = containerTop + (containerHeight - cropSize) / 2;
+
+    const scaleX = imgSize / photo.width;
+    const scaleY = imgSize / photo.height;
+
+    const positionX = (cropLeft - photo.left) * scaleX;
+    const positionY = (cropTop - photo.top) * scaleY;
+
+    const realZoomX = photo.width / cropSize;
+    const realZoomY = photo.height / cropSize;
+
+    this.avatarService.saveAvatar(
+      positionX,
+      positionY,
+      realZoomX,
+      realZoomY,
+      this.photoBytes(),
+    );
   }
 }
