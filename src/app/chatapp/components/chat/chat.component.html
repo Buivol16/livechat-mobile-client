@@ -7,7 +7,7 @@
   <!-- =============== CHAT IMAGE ================== -->
 
   <div class="relative h-full">
-    <img alt="Photo of the chat" [src]="imgSrc()" class="rounded-full chat-photo" />
+    <img alt="Photo of the chat" [src]="imgBlobUrl()" class="rounded-full chat-photo" />
     @if (showOnline()) {
     <div [class.bg-status-offline]="!isOnline()" [class.bg-status-online]="isOnline()"
       class="status rounded-full absolute bottom-0 right-0"></div>

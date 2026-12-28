@@ -12,4 +12,5 @@ export interface Chat {
   isPrivate: boolean;
   shareLink: string;
   description: string;
+  imageFilename: string;
 }

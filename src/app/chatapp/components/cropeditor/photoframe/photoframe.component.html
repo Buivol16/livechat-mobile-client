@@ -1,0 +1,25 @@
+<div class="w-screen aspect-square max-h-screen relative">
+  <div #photoDiv class="w-screen overflow-hidden aspect-square max-h-screen relative photo-frame">
+
+
+
+    <img #photo class="relative max-w-fit!"
+      [style.transform]="`translate3d(${this.positionX()}px, ${this.positionY()}px, 0) scale(${zoom()}%)`"
+      [src]="photoUrl()" alt="Your photo" srcset="">
+    <div class="crop-region" aria-hidden="true"></div>
+    <div class="crop-outline" aria-hidden="true"></div>
+    <div class="absolute text-noaccent z-30 w-full text-center mt-[3.6111111111111111111111111111111%]">Your avatar will
+      use this circular crop</div>
+  </div>
+
+
+  <div #slider id="slider"
+    class="absolute w-fit h-fit z-50 text-white opacity-50 left-1/2 -translate-x-1/2 bottom-input-icon-padding text-center"
+    [class.selected]="this.sliderSelected()">
+    <span class="text-[3.3333333333333333333333333333333vw]">{{zoomScale()}}x</span>
+
+    <div class="zoom-lines" [style.--zoom]="zoomScale()">
+      <div class="zoom-lines-window"></div>
+    </div>
+  </div>
+</div>

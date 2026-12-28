@@ -6,6 +6,8 @@ import { ChatService } from '../chat/chatservice';
 import { Message } from '../../models/message.models';
 import { MessageReadEvent } from '../../models/messagereadevent.models';
 import { environment } from '../../../../environments/environment';
+import { AvatarService } from '../avatar/avatarservice';
+import { AvatarChangedEvent } from '../../models/avatarchangedevent.models';
 
 @Injectable({
   providedIn: 'any',
@@ -15,6 +17,7 @@ export default class NotificationService implements OnDestroy {
   private readonly keycloakService = inject(KeycloakService);
   private readonly http = inject(HttpClient);
   private readonly chatService = inject(ChatService);
+  private readonly avatarService = inject(AvatarService);
 
   private readonly NOTIFICATION_SERVICE_URL = `${environment.notificationServiceWebsocketUrl}/notification`;
 
@@ -24,6 +27,9 @@ export default class NotificationService implements OnDestroy {
 
   private readonly READ_MESSAGE_EVENT_NOTIFICATION_URL =
     '/user/topic/message/read';
+
+  private readonly AVATAR_CHANGE_EVENT_NOTIFICATION_URL =
+    '/user/topic/avatar/change';
 
   private readonly USER_JOINS_EVENT_NOTIFICATION_URL = '/user/topic/user/joins';
 
@@ -54,6 +60,7 @@ export default class NotificationService implements OnDestroy {
       this.socket.connectHeaders = {};
       this.subscribeToNotificationTopic();
       this.subscribeToReadMessageTopic();
+      this.subscribeToAvatarChangeTopic();
     }
   }
   subscribeToReadMessageTopic() {
@@ -66,6 +73,14 @@ export default class NotificationService implements OnDestroy {
         console.log(`[STOMP CLIENT] message ids that was read ${messageReads}`);
       },
     );
+  }
+
+  subscribeToAvatarChangeTopic() {
+    this.socket.subscribe(this.AVATAR_CHANGE_EVENT_NOTIFICATION_URL, (message) => {
+      console.log('[STOMP CLIENT] avatar changed');
+      const avatarChanged: AvatarChangedEvent = JSON.parse(message.body);
+      this.avatarService.setAvatarByImageFilename(avatarChanged.imageFileName);
+    });
   }
 
   getChatMemberUpdate(callback: messageCallbackType) {

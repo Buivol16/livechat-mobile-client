@@ -46,6 +46,7 @@ export class ChatWindowComponent {
   });
 
   readonly chatProfileOpened = signal(false);
+  readonly chatAvatarUrlBlob = computed(() => this.chatService.getChatAvatarUrlBlob());
 
   @ViewChild('chatContainer')
   private chatContainer?: ElementRef<HTMLDivElement>;

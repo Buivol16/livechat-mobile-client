@@ -1,0 +1,23 @@
+ion-button{
+  --background-activated: none;
+}
+
+.reset {
+  --background: none;
+  --color: #00b9e3;
+}
+
+.cancel {
+  --background: none;
+  --color: var(--color-noaccent);
+  border-width: 0;
+  width: 30vw;
+}
+
+.save-changes {
+  --color: white;
+  --background: #00b9e3;
+  --border-radius: var(--radius-profile-input);
+  width: 57.777777777777777777777777777778vw;
+  height: 13.333333333333333333333333333333vw;
+}

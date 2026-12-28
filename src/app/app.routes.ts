@@ -40,7 +40,13 @@ export const routes: Routes = [
       },
     ],
   },
-
+  {
+    path: 'cropeditor',
+    loadComponent: () =>
+      import('./chatapp/components/cropeditor/cropeditor.page').then(
+        (m) => m.CropEditorPage,
+      ),
+  },
   {
     path: 'profile',
     loadComponent: () =>

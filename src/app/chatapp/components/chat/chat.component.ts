@@ -1,8 +1,9 @@
-import { Component, inject, input } from '@angular/core';
+import { Component, inject, input, OnInit, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { ChatService } from '../../services/chat/chatservice';
 import { Chat } from '../../models/chat.models';
 import { ChatScrollService } from '../../services/scroll/chatscrollservice';
+import { AvatarService } from '../../services/avatar/avatarservice';
 
 @Component({
   standalone: true,
@@ -10,9 +11,10 @@ import { ChatScrollService } from '../../services/scroll/chatscrollservice';
   templateUrl: './chat.component.html',
   styleUrl: './chat.component.css',
 })
-export class ChatComponent {
+export class ChatComponent implements OnInit{
   protected readonly chatService: ChatService = inject(ChatService);
   protected readonly chatScrollService = inject(ChatScrollService);
+  protected readonly avatarService = inject(AvatarService);
   protected readonly router = inject(Router);
 
   readonly imgSrc = input.required<string>();
@@ -26,7 +28,14 @@ export class ChatComponent {
   readonly chat = input.required<Chat>();
   readonly isSelected = input.required<boolean>();
 
+  readonly imgBlobUrl = signal('');
+
+  ngOnInit(): void {
+    this.avatarService.getAvatarRequestByFilename(this.imgSrc(), this.imgBlobUrl);
+  }
+
   selectThisChat() {
+    this.chatService.setChatAvatarUrlBlob(this.imgBlobUrl());
     const oldChat = this.chatService.getCurrentChatSignal()();
     if (oldChat) this.chatScrollService.save(oldChat.id);
     this.chatService.selectChat(this.chat());
