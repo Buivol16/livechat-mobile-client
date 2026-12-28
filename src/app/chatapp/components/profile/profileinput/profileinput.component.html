@@ -1,8 +1,8 @@
 <div class="flex flex-col gap-profile-input-gap">
   <span class="font-lgt text-s text-accent">{{label()}}</span>
   @if (type() === 'textarea') {
-    <ion-textarea class="border-sec-border-width border-app-border rounded-profile-input min-h-profileinput-textarea-min-h!" [placeholder]="placeholder()"></ion-textarea>
+    <ion-textarea [required]="required()" autoGrow="false" class="border-sec-border-width border-app-border rounded-profile-input min-h-profileinput-textarea-min-h!" [placeholder]="placeholder()" [value]="value()" (ionInput)="onInput($event)"></ion-textarea>
   }@else {
-    <ion-input class="border-sec-border-width border-app-border rounded-profile-input" [placeholder]="placeholder()"/>
+    <ion-input [required]="required()" class="border-sec-border-width border-app-border rounded-profile-input" [placeholder]="placeholder()" [value]="value()" (ionInput)="onInput($event)"/>
   }
 </div>

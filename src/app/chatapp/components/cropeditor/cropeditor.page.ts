@@ -1,5 +1,5 @@
 import { Component, inject, OnInit, signal, ViewChild } from '@angular/core';
-import { IonContent, IonBackButton, IonButton } from '@ionic/angular';
+import { IonContent, IonBackButton, IonButton, NavController } from '@ionic/angular';
 import { PhotoFrameComponent } from './photoframe/photoframe.component';
 import { Router } from '@angular/router';
 
@@ -10,6 +10,7 @@ import { Router } from '@angular/router';
 })
 export class CropEditorPage implements OnInit {
   private readonly router = inject(Router);
+  private readonly navController = inject(NavController);
   protected readonly imgPhotoUrl = signal<string | null>(null);
   protected readonly imgBytes = signal<ArrayBuffer | null>(null);
 
@@ -39,5 +40,9 @@ export class CropEditorPage implements OnInit {
 
   saveAvatar(){
     this.photoFrameComponent.saveAvatarWithScaleAndPosition();
+  }
+
+  backToProfile() {
+    this.navController.pop();
   }
 }
