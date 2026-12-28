@@ -187,4 +187,5 @@ ion-tab-button {
 html {
   font-family: "Inter", sans-serif;
   @apply dark:text-gray-200!;
+  overscroll-behavior-x: none;
 }
