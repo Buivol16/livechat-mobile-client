@@ -19,7 +19,7 @@ import { Router } from '@angular/router';
 import { ProfileService } from '../../services/profile/profileservice';
 import { Location } from '@angular/common';
 import { User } from '../../models/user.models';
-import { FormBuilder, NgForm, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   standalone: true,
