@@ -37,10 +37,13 @@
       <!-- ========================= PROFILE FORM ======================= -->
 
       <div class="flex flex-col gap-profile">
-        <app-profile-input [label]="'Display Name'" [placeholder]="'Your Display Name'" />
-        <app-profile-input [label]="'Username'" [placeholder]="'Your Username'" />
-        <app-profile-input [label]="'Email'" [placeholder]="'Your Email'" />
-        <app-profile-input [label]="'Bio'" [placeholder]="'Your Bio'" [type]="'textarea'" />
+        <form action="#" (submit)="saveProfile($event)">
+          <app-profile-input #displayName [required]="true" [label]="'Display Name'" [placeholder]="'Your Display Name'" [value]="this.displayName()"/>
+          <app-profile-input #username [required]="true" [label]="'Username'" [placeholder]="'Your Username'" [value]="this.username()"/>
+          <app-profile-input #email [required]="true" [label]="'Email'" [placeholder]="'Your Email'" [value]="this.email()"/>
+          <app-profile-input #bio [label]="'Bio'" [placeholder]="'Your Bio'" [type]="'textarea'" [value]="this.bio()"/>
+          <input #submit type="submit" class="hidden">
+        </form>
       </div>
 
       <!-- ======================= LINE ============================ -->
@@ -49,8 +52,8 @@
 
       <!-- ============================= Save and cancel buttons ================================= -->
       <div class="flex flex-row gap-menu w-full justify-end">
-        <ion-button class="cancel">Cancel</ion-button>
-        <ion-button class="save-changes">Save changes</ion-button>
+        <ion-button class="cancel" (click)="backToMenuList()">Cancel</ion-button>
+        <ion-button class="save-changes" (click)="this.submitButton.nativeElement.click();">Save changes</ion-button>
       </div>
     </div>
   </div>

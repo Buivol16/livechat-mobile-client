@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, OnInit, signal } from '@angular/core';
 import { IonInput, IonTextarea } from '@ionic/angular';
 
 @Component({
@@ -7,9 +7,21 @@ import { IonInput, IonTextarea } from '@ionic/angular';
   templateUrl: './profileinput.component.html',
   selector: 'app-profile-input',
 })
-export class ProfileInput{
+export class ProfileInput implements OnInit {
+  readonly label = input.required<string>();
+  readonly placeholder = input.required<string>();
+  readonly type = input<string>();
+  readonly value = input<string>();
+  readonly required = input<boolean>(false);
+  readonly changedValue = signal('');
 
-  label = input.required<string>();
-  placeholder = input.required<string>();
-  type = input<string>();
+  ngOnInit(): void {
+    this.changedValue.set(this.value()!);
+  }
+
+  onInput($event: CustomEvent) {
+    const value =
+      (($event.target as HTMLIonInputElement).value as string) ?? '';
+    this.changedValue.set(value);
+  }
 }
